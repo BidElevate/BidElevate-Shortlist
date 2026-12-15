@@ -74,6 +74,8 @@ section{margin-top:36px}
 .card-top>div{min-width:0}
 .card h3{font-size:21px;line-height:1.25}
 .buyer{color:var(--muted);font-size:14px;margin-top:4px}
+.summary{margin:10px 0 0;max-width:62ch}
+.notice{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;color:var(--brand);text-decoration:underline;text-underline-offset:3px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;letter-spacing:.02em}
 .pick{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold)}
@@ -149,6 +151,7 @@ const fmtDate = d => parseDate(d).toLocaleDateString("en-GB",{day:"numeric",mont
 const daysLeft = d => Math.round((parseDate(d) - TODAY) / 86400000);
 const fitLabel = {strong:"Ideal fit", good:"Good fit", stretch:"Worth considering"};
 const fitRank = {strong:0, good:1, stretch:2};
+const safeUrl = u => /^https:\/\//.test(String(u||"").trim()) ? String(u).trim() : "";
 
 /* ---------- Read the shortlist from the link ---------- */
 let data = null;
@@ -238,7 +241,7 @@ function renderCards(){
     const facts = [["Service type",t.service],["Hourly rate",t.rate],["Route",t.route],["Value",t.value],["Length",t.length]].filter(f=>f[1]);
     return `<article class="card ${on?'selected':''}">
       <div class="card-top">
-        <div><h3>${esc(t.title)}</h3><div class="buyer">${esc(t.buyer)}${t.lot?' · '+esc(t.lot):''}</div></div>
+        <div><h3>${esc(t.title)}</h3><div class="buyer">${esc(t.buyer)}${t.lot?' · '+esc(t.lot):''}</div>${t.summary?`<p class="summary">${esc(t.summary)}</p>`:''}${safeUrl(t.noticeUrl)?`<a class="notice" href="${esc(safeUrl(t.noticeUrl))}" target="_blank" rel="noopener">View official notice</a>`:''}</div>
         <div class="chips">${t.pick?'<span class="chip pick">★ Our recommendation</span>':''}${t.fit?`<span class="chip fit-${esc(t.fit)}">${fitLabel[t.fit]||''}</span>`:''}</div>
       </div>
       <dl class="facts">
